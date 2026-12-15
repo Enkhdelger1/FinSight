@@ -1,3 +1,5 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -42,10 +44,10 @@ export function createApp() {
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
 
   // In production, serve the built React app from ../client/dist
-  const dist = new URL('../../client/dist/', import.meta.url).pathname;
+  const dist = fileURLToPath(new URL('../../client/dist/', import.meta.url));
   if (fs.existsSync(dist)) {
     app.use(express.static(dist));
-    app.get(/^\/(?!api).*/, (_req, res) => res.sendFile(`${dist}index.html`));
+    app.get(/^\/(?!api).*/, (_req, res) => res.sendFile(path.join(dist, "index.html")));
   }
 
   app.use(errorHandler);

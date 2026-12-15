@@ -53,6 +53,15 @@ Log in with **demo@finsight.app / demo1234** (or press *Try the demo account*).
 
 Sample receipt images for trying the scanner are in `samples/` (regenerate with `npm --prefix server run samples`).
 
+### Windows without Docker
+1. Install **Node.js LTS** from nodejs.org and **PostgreSQL** from postgresql.org/download/windows
+   (remember the password you set for the `postgres` user; keep port 5432).
+2. Open **SQL Shell (psql)** from the Start menu, press Enter at each prompt, type your password, then run the SQL below.
+3. In PowerShell, inside the `finsight` folder, run each line separately:
+   `npm run setup`, `Copy-Item server\.env.example server\.env`, `npm run db:seed`, `npm run dev`.
+4. If PowerShell says *running scripts is disabled*, run once:
+   `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
 ### Without Docker
 Create the database yourself:
 ```sql

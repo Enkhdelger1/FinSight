@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 /**
  * End-to-end API tests against a real PostgreSQL database (DATABASE_URL).
  * They create a throw-away user and delete it afterwards. Skipped when the DB is unreachable.
@@ -113,7 +114,7 @@ test('API flow: register → expenses → budgets → alerts → analytics', { t
 
 test('receipt upload runs OCR and parses the result', { timeout: 120000 }, async (t) => {
   if (!dbOk || !token) return t.skip('database unavailable');
-  const file = new URL('../../samples/receipt-grocery-en.png', import.meta.url).pathname;
+  const file = fileURLToPath(new URL('../../samples/receipt-grocery-en.png', import.meta.url));
   if (!fs.existsSync(file)) return t.skip('run `npm run samples` first');
   const form = new FormData();
   form.append('image', new Blob([fs.readFileSync(file)], { type: 'image/png' }), 'receipt.png');

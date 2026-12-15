@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import 'dotenv/config';
 
 const config = {
@@ -9,7 +10,7 @@ const config = {
   ratesApiUrl: process.env.RATES_API_URL || 'https://open.er-api.com/v6/latest',
   ratesTtlHours: Number(process.env.RATES_TTL_HOURS || 12),
   ocrLangs: process.env.OCR_LANGS || 'eng+mon',
-  uploadDir: new URL('../uploads/', import.meta.url).pathname,
+  uploadDir: fileURLToPath(new URL('../uploads/', import.meta.url)),
 };
 
 if (process.env.NODE_ENV === 'production' && config.jwtSecret === 'dev-secret-change-me') {

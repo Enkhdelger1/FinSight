@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 /**
  * OCR service: image pre-processing (sharp) + text recognition (Tesseract via tesseract.js).
  *
@@ -12,7 +13,7 @@ import { createWorker } from 'tesseract.js';
 import config from '../config.js';
 
 const require = createRequire(import.meta.url);
-const TESSDATA_DIR = new URL('../../.tessdata/', import.meta.url).pathname;
+const TESSDATA_DIR = fileURLToPath(new URL('../../.tessdata/', import.meta.url));
 
 function prepareLanguageData(langs) {
   fs.mkdirSync(TESSDATA_DIR, { recursive: true });

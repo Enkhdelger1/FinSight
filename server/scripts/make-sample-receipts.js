@@ -1,6 +1,7 @@
+import { fileURLToPath } from 'node:url';
 // Generates sample receipt images (PNG) for testing OCR: npm run samples (from server/)
 import sharp from 'sharp';
-const out = new URL('../../samples/', import.meta.url).pathname;
+const out = fileURLToPath(new URL('../../samples/', import.meta.url));
 
 function receiptSvg(lines, width = 520) {
   const lh = 30;

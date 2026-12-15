@@ -1,8 +1,9 @@
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pool } from './db.js';
 
-const dir = new URL('../migrations/', import.meta.url).pathname;
+const dir = fileURLToPath(new URL('../migrations/', import.meta.url));
 
 export async function migrate({ log = console.log } = {}) {
   await pool.query(`CREATE TABLE IF NOT EXISTS schema_migrations (
@@ -29,7 +30,7 @@ export async function migrate({ log = console.log } = {}) {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (path.resolve(process.argv[1] || "") === fileURLToPath(import.meta.url)) {
   migrate()
     .then(() => { console.log('migrations up to date'); return pool.end(); })
     .catch((e) => { console.error(e); process.exit(1); });
