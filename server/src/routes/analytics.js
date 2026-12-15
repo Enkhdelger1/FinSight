@@ -20,12 +20,23 @@ function defaultRange(q) {
 
 const rangeSchema = z.object({ from: isoDate.optional(), to: isoDate.optional() });
 
-/** Totals for a period, compared with the previous period of the same length. */
-router.get('/summary', validate(rangeSchema, 'query'), ah(async (req, res) => {
+// shift an ISO date by whole months, clamping the day (e.g. Mar 31 -> Feb 28)
+function addMonths(s, n) {
+  const [y, m, d] = s.split('-').map(Number);
+  const last = new Date(Date.UTC(y, m - 1 + n + 1, 0)).getUTCDate();
+  return iso(new Date(Date.UTC(y, m - 1 + n, Math.min(d, last))));
+}
+
+/**
+ * Totals for a period, compared with the previous period of the same length
+ * (or, with compare=month, with the same dates one month earlier).
+ */
+router.get('/summary', validate(rangeSchema.extend({ compare: z.enum(['period', 'month']).default('period') }), 'query'), ah(async (req, res) => {
   const { from, to } = defaultRange(req.validQuery);
   const days = daysBetween(from, to);
-  const prevTo = addDays(from, -1);
-  const prevFrom = addDays(prevTo, -(days - 1));
+  let prevTo = addDays(from, -1);
+  let prevFrom = addDays(prevTo, -(days - 1));
+  if (req.validQuery.compare === 'month') { prevFrom = addMonths(from, -1); prevTo = addMonths(to, -1); }
   const u = req.userId;
 
   const [cur, prev, byCat, merchants, sources] = await Promise.all([

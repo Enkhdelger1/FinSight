@@ -1,16 +1,17 @@
 // Built-in categories created for every new user. `key` is translated on the client.
+// The first eight use a colour-blind-validated categorical palette in fixed order; the rest are neutral greys.
 export const DEFAULT_CATEGORIES = [
-  { key: 'groceries', name: 'Groceries', icon: '🛒', color: '#16a34a' },
-  { key: 'dining', name: 'Dining & Cafés', icon: '🍽️', color: '#f97316' },
-  { key: 'transport', name: 'Transport', icon: '🚌', color: '#0ea5e9' },
-  { key: 'shopping', name: 'Shopping', icon: '🛍️', color: '#a855f7' },
-  { key: 'utilities', name: 'Bills & Utilities', icon: '💡', color: '#eab308' },
-  { key: 'housing', name: 'Housing & Rent', icon: '🏠', color: '#78716c' },
-  { key: 'health', name: 'Health', icon: '💊', color: '#ef4444' },
-  { key: 'entertainment', name: 'Entertainment', icon: '🎬', color: '#ec4899' },
-  { key: 'education', name: 'Education', icon: '📚', color: '#6366f1' },
-  { key: 'travel', name: 'Travel', icon: '✈️', color: '#14b8a6' },
-  { key: 'other', name: 'Other', icon: '📦', color: '#64748b' },
+  { key: 'groceries', name: 'Groceries', icon: '🛒', color: '#257de0' },
+  { key: 'dining', name: 'Dining & Cafés', icon: '🍽️', color: '#f47230' },
+  { key: 'transport', name: 'Transport', icon: '🚌', color: '#00b894' },
+  { key: 'shopping', name: 'Shopping', icon: '🛍️', color: '#f2a600' },
+  { key: 'utilities', name: 'Bills & Utilities', icon: '💡', color: '#ee7fac' },
+  { key: 'housing', name: 'Housing & Rent', icon: '🏠', color: '#008a17' },
+  { key: 'health', name: 'Health', icon: '💊', color: '#6a4ce2' },
+  { key: 'entertainment', name: 'Entertainment', icon: '🎬', color: '#ec4647' },
+  { key: 'education', name: 'Education', icon: '📚', color: '#7c8796' },
+  { key: 'travel', name: 'Travel', icon: '✈️', color: '#a3acb9' },
+  { key: 'other', name: 'Other', icon: '📦', color: '#5f6b7a' },
 ];
 
 export async function createDefaultCategories(client, userId) {

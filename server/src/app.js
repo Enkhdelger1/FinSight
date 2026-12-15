@@ -18,7 +18,13 @@ import analyticsRoutes from './routes/analytics.js';
 
 export function createApp() {
   const app = express();
-  app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+  app.use(helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+    contentSecurityPolicy: {
+      // blob: is needed for local receipt previews and authenticated receipt images
+      directives: { 'img-src': ["'self'", 'data:', 'blob:'] },
+    },
+  }));
   app.use(cors({ origin: config.clientOrigin.split(','), credentials: false }));
   app.use(express.json({ limit: '1mb' }));
   if (process.env.NODE_ENV !== 'test') app.use(morgan('dev'));
